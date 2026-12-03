@@ -85,8 +85,9 @@ ul.plain{padding-left:18px}ul.plain li{margin:6px 0}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .gallery figure{margin:0}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:8px}
 figcaption{font-size:13px;color:var(--muted);font-family:Inter,sans-serif;margin-top:4px}
-.ind{border-left:2px solid var(--line);padding-left:20px}
-.irow{margin-bottom:22px}
+.irow{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:28px;align-items:start}
+.logo{aspect-ratio:8/5;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:8px}
+.logo img{display:block;max-width:80%;object-fit:contain}
 .ih{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .ih b{font-size:1.05rem}.ih span{font-family:Inter,sans-serif;font-size:13px;color:var(--muted)}
 .irow p{margin:4px 0;font-size:15px}
@@ -129,7 +130,7 @@ nav a{flex:none;padding:12px 8px}nav .brand{padding-left:0}
 .hero{gap:20px}.hero img{width:140px;height:140px}
 h1{font-size:1.8rem}h2{margin-top:42px}
 .links{gap:10px}.links a{padding:8px 14px}
-.pub{gap:12px}.thumb{max-width:360px}
+.irow{grid-template-columns:1fr}.logo{width:160px}.pub,.irow{gap:12px}.thumb{max-width:360px}
 .mini li{padding:6px 0}
 .gal{gap:12px;grid-template-columns:1fr 1fr}
 }
@@ -137,7 +138,6 @@ h1{font-size:1.8rem}h2{margin-top:42px}
 .item{grid-template-columns:1fr}
 .news td{display:block;width:auto}.news td:first-child{width:auto;border:0;padding:8px 0 0}.news td:last-child{padding-top:0}
 .aw li{grid-template-columns:88px 1fr auto}.aw b{white-space:normal}
-.ind{padding-left:14px}
 }
 @media(max-width:900px){nav .in{flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none}nav .in a{flex:none}#theme{flex:none;position:sticky;right:0;background:var(--bg)}}
 @media print{nav,#gallery,.gal{display:none}}
@@ -249,15 +249,21 @@ h1{font-size:1.8rem}h2{margin-top:42px}
 <h2 id="industry">Industry Projects</h2>
 <p style="color:var(--muted);font-size:14px;margin-top:-6px">Built during my Software Engineer internship at Algoritmo Lab (Jul 2026–Present).</p>
 <div class="ind">
-  <div class="irow"><div class="ih"><b>NUMISORA</b><span>FinTech SaaS, Singapore · Core Engineer</span></div>
+  <div class="irow">
+  <div class="logo"><img loading="lazy" src="assets/l-numisora.png" alt="Numisora logo" style="width:74%"></div>
+  <div><div class="ih"><b>NUMISORA</b><span>FinTech SaaS, Singapore · Core Engineer</span></div>
     <p>Turns a client's trial balance into Singapore financial statements and ACRA XBRL filings, with 2 human review checkpoints. I built the statement engine, multi-tenant database, Stripe billing and 2FA admin, and made sign-in ~3× faster.</p>
-    <div class="stack">Next.js · TypeScript · Supabase · Claude API · RAG · Stripe</div></div>
-  <div class="irow"><div class="ih"><b>ProcDesk</b><span>Procurement SaaS, RAAH Group · Full-Stack &amp; Automation</span></div>
+    <div class="stack">Next.js · TypeScript · Supabase · Claude API · RAG · Stripe</div></div></div>
+  <div class="irow">
+  <div class="logo"><span aria-hidden="true" style="font:600 25px Inter,sans-serif;color:#2f4858">ProcDesk</span></div>
+  <div><div class="ih"><b>ProcDesk</b><span>Procurement SaaS, RAAH Group · Full-Stack &amp; Automation</span></div>
     <p>Reads supplier quote requests from shared Outlook mailboxes, splits them into line items, matches suppliers and drafts the emails. A person checks and sends. 1,000+ RFQs tracked across 5 country offices.</p>
-    <div class="stack">Make.com · Outlook · Next.js · Supabase</div></div>
-  <div class="irow"><div class="ih"><b><a href="https://play.google.com/store/apps/details?id=com.algoritmolab.curiobite">Curio Bite</a></b><span>AI EdTech app · iOS Release &amp; QA</span></div>
+    <div class="stack">Make.com · Outlook · Next.js · Supabase</div></div></div>
+  <div class="irow">
+  <div class="logo"><img loading="lazy" src="assets/l-curio.png" alt="Curio Bite app icon" style="height:60%;border-radius:20%"></div>
+  <div><div class="ih"><b><a href="https://play.google.com/store/apps/details?id=com.algoritmolab.curiobite">Curio Bite</a></b><span>AI EdTech app · iOS Release &amp; QA</span></div>
     <p>Audited 122 source files and found 7 App Store blockers. Built the store version gate and the native iOS build. Live on Google Play.</p>
-    <div class="stack">React Native (Expo) · TypeScript · Redux Toolkit · NestJS</div></div>
+    <div class="stack">React Native (Expo) · TypeScript · Redux Toolkit · NestJS</div></div></div>
 </div>
 
 <h2 id="awards">Honors &amp; Awards</h2>
@@ -317,7 +323,7 @@ h1{font-size:1.8rem}h2{margin-top:42px}
 
 <footer>
 <div class="foot">Masuddar Rahaman on the web:
-<a href="https://masuddar.in/">masuddar.in</a> <a href="https://masuddar.netlify.app/">Portfolio</a> <a href="https://masuddar.pages.dev/">masuddar.pages.dev</a> <a href="https://www.kaizenstat.com/">KaizenStat</a> <a href="https://apjraise.org/">APJ-RAISE</a> <a href="https://www.btechi.in/">BTechi</a> <a href="https://offlypdf.vercel.app/">OfflyPDF</a></div>
+<a href="https://masuddar.in/">masuddar.in</a> <a href="https://masuddar.pages.dev/">masuddar.pages.dev</a> <a href="https://www.kaizenstat.com/">KaizenStat</a> <a href="https://apjraise.org/">APJ-RAISE</a> <a href="https://offlypdf.vercel.app/">OfflyPDF</a></div>
 © 2026 Masuddar Rahaman · Last updated Dec 2026</footer>
 
 <script>
