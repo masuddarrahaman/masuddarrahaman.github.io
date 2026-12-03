@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('wait');if('scrollRestoration' in history)history.scrollRestoration='manual'</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuddar Rahaman | ML, Data Science and NLP Researcher</title>
 <meta name="description" content="Masuddar Rahaman is a B.Tech IT student at Siliguri Institute of Technology working on machine learning, data science, NLP and security. Co-founder of APJ-RAISE, founder of KaizenStat.">
@@ -36,8 +37,10 @@
 :root{--bg:#fff;--fg:#1f2328;--muted:#5b6470;--line:#e6e8eb;--accent:#b31b1b;--tag:#f3f4f6;--award:#9a6700}
 [data-theme=dark]{--bg:#121417;--fg:#e6e6e6;--muted:#9aa3ad;--line:#2a2e33;--accent:#ff7b72;--tag:#1d2126;--award:#e3b341}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Source Serif 4",Georgia,serif;transition:background .2s,color .2s}
+html.smooth{scroll-behavior:smooth}
+html.wait body{opacity:0;transform:translateY(6px)}
+@media(prefers-reduced-motion:reduce){html.wait body{transform:none}body{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Source Serif 4",Georgia,serif;transition:background .2s,color .2s,opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);font-family:Inter,sans-serif;font-size:14px}
 nav .in{max-width:1000px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -153,8 +156,7 @@ h1{font-size:1.8rem}h2{margin-top:42px}
 .pcol{width:fit-content}
 .aff{display:flex;justify-content:center;gap:14px;margin-top:14px}
 .aff a{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--fg);text-decoration:none;width:83px}
-.hero .aff img{width:34px;height:34px;border:0;border-radius:0;box-shadow:none;filter:none;object-fit:contain;display:block;margin-bottom:5px}
-.hero .aff img.wide{width:auto;height:48px;margin-bottom:-1px}
+.hero .aff img{width:auto;max-width:83px;height:42px;border:0;border-radius:0;box-shadow:none;filter:none;object-fit:contain;display:block;margin-bottom:6px}
 .aff span{font:11.5px/1.35 Inter,sans-serif;color:var(--muted)}.aff b{display:block;font-weight:600;color:var(--fg)}
 .aff a:hover b{color:var(--accent)}
 @media(max-width:720px){.aff{margin-top:10px;justify-content:flex-start}}
@@ -194,7 +196,7 @@ h1{font-size:1.8rem}h2{margin-top:42px}
     <dl class="facts">
       <dt>Research</dt><dd>Machine learning · Data science · NLP · Security · Cryptography</dd>
       <dt>Now</dt><dd>SWE Intern, <a href="https://www.algoritmolab.com/">Algoritmo Lab</a> · OSS Intern, IIT Ropar</dd>
-      <dt>Building</dt><dd><a href="https://kaizenstat.com">KaizenStat</a> (Python ML library) · <a href="https://apjraise.org">APJ-RAISE</a></dd>
+      <dt>Building</dt><dd><a href="https://apjraise.org">APJ-RAISE</a> (research community) · <a href="https://kaizenstat.com">KaizenStat</a> (ML library)</dd>
       <dt>Highlights</dt><dd><b>Top 1.3%</b> open source (rank 65 of 5,000+) · <b>Top 3%</b> CIIS hackathon (35 of 1,100+ teams)</dd>
     </dl>
     <div class="links">
@@ -358,6 +360,7 @@ h1{font-size:1.8rem}h2{margin-top:42px}
 
 <h2 id="service">Service &amp; Community</h2>
 <div class="svc">
+  <div><img src="assets/x-apjraise.png" alt="APJ-RAISE logo" loading="lazy"><span><b>Organizer, Research Quest 1</b><a href="https://apjraise.org/">APJ-RAISE</a> · Nov 2026 · 843 registrations, 64.4K+ impressions</span></div>
   <div><img src="assets/s-aws.svg" alt="AWS Student Builder Group, IIT Madras logo" loading="lazy"><span><b>AWS Student Builder Group, IIT Madras</b>Member · Oct 2026–Present</span></div>
   <div><img src="assets/s-gdev.png" alt="Google Developer Program logo" loading="lazy"><span><b><a href="https://g.dev/masuddar">Google Developer Program</a></b>Member · Oct 2026–Present</span></div>
   <div><img src="assets/s-osc.png" alt="Open Source Connect logo" loading="lazy"><span><b><a href="https://www.osconnect.org/">Open Source Connect</a></b>Tech Contributor · Jan–Apr 2026</span></div>
@@ -392,13 +395,21 @@ h1{font-size:1.8rem}h2{margin-top:42px}
 
 <footer>
 <div class="foot">Masuddar Rahaman on the web:
-<a href="https://masuddar.in/">masuddar.in</a> <a href="https://masuddar.pages.dev/">masuddar.pages.dev</a> <a href="https://www.kaizenstat.com/">KaizenStat</a> <a href="https://apjraise.org/">APJ-RAISE</a> <a href="https://offlypdf.vercel.app/">OfflyPDF</a></div>
+<a href="https://masuddar.in/">masuddar.in</a> <a href="https://masuddar.pages.dev/">masuddar.pages.dev</a> <a href="https://apjraise.org/">APJ-RAISE</a> <a href="https://www.kaizenstat.com/">KaizenStat</a> <a href="https://offlypdf.vercel.app/">OfflyPDF</a></div>
 © 2026 Masuddar Rahaman · Last updated Dec 2026</footer>
 
 <script>
 const r=document.documentElement,k='theme';
 if(localStorage.getItem(k)==='dark')r.dataset.theme='dark';
 document.getElementById('theme').onclick=()=>{const d=r.dataset.theme==='dark';r.dataset.theme=d?'':'dark';localStorage.setItem(k,d?'light':'dark')};
+// On refresh: wait for fonts, go back to the saved spot, then fade the page in. No jump.
+addEventListener('pagehide',()=>sessionStorage.setItem('y',scrollY));
+const nav=(performance.getEntriesByType('navigation')[0]||{}).type;
+const show=()=>{if(!r.classList.contains('wait'))return;
+  const y=+sessionStorage.getItem('y')||0,t=location.hash&&document.getElementById(location.hash.slice(1));
+  if((nav==='reload'||nav==='back_forward')&&y)scrollTo(0,y);else if(t)t.scrollIntoView();
+  r.classList.remove('wait');setTimeout(()=>r.classList.add('smooth'),650)};
+Promise.race([document.fonts.ready,new Promise(d=>setTimeout(d,1500))]).then(()=>requestAnimationFrame(show));
 </script>
 </body>
 </html>
