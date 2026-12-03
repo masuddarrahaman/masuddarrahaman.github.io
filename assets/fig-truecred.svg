@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="400" height="300" fill="#fff"/>
+  <g stroke="#eef0f2"><path d="M0 60H400M0 120H400M0 180H400M0 240H400M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300"/></g>
+  <text x="24" y="40" font-size="18" fill="#495057">Certificate check</text>
+  <rect x="70" y="66" width="170" height="200" rx="6" fill="#fff" stroke="#adb5bd" stroke-width="2"/>
+  <g stroke="#ced4da" stroke-width="5" stroke-linecap="round">
+    <path d="M100 104H210M115 128H195M100 160H210M100 180H190M100 200H200"/>
+  </g>
+  <circle cx="115" cy="238" r="11" fill="none" stroke="#e0b96a" stroke-width="3"/>
+  <path d="M160 240 c6 -12 12 -12 14 -2 s8 6 14 -4 s8 -4 12 2" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="290" cy="166" r="40" fill="#d3f9d8" stroke="#8ce99a" stroke-width="2"/>
+  <path d="M272 167 L285 180 L309 154" fill="none" stroke="#40a35a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="290" y="236" font-size="17" font-weight="600" fill="#40a35a" text-anchor="middle">verified</text>
+</svg>

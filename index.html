@@ -38,8 +38,9 @@ h2{font-size:1.35rem;font-weight:600;margin:54px 0 16px;padding-bottom:6px;borde
 table.news{border-collapse:collapse;width:100%}
 .news td{padding:7px 0;vertical-align:top;border-bottom:1px dashed var(--line)}
 .news td:first-child{width:110px;font-family:Inter,sans-serif;font-size:13px;color:var(--muted);font-weight:500;padding-top:9px}
-.pub{display:grid;grid-template-columns:170px 1fr;gap:22px;margin-bottom:30px}
-.badge{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--accent);background:var(--tag);padding:4px 8px;border-radius:4px;text-align:center;height:fit-content}
+.pub{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:34px;align-items:start}
+.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.badge{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--accent);background:var(--tag);padding:4px 8px;border-radius:4px;text-align:center;height:fit-content;display:inline-block;margin-bottom:6px}
 .pub h3{margin:0 0 4px;font-size:1.05rem;font-weight:600}
 .authors{font-size:14px;color:var(--muted);margin:0 0 4px}
 .authors b{color:var(--fg);font-weight:500}
@@ -60,26 +61,43 @@ ul.plain{padding-left:18px}ul.plain li{margin:6px 0}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .gallery figure{margin:0}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:8px}
 figcaption{font-size:13px;color:var(--muted);font-family:Inter,sans-serif;margin-top:4px}
-/* awards tables */
-table.aw{width:100%;border-collapse:collapse;font-size:15px}
-.aw th{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
-.aw td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.aw tr:last-child td{border-bottom:0}
-.pct{font:600 13px Inter,sans-serif;color:var(--accent);background:var(--tag);padding:3px 8px;border-radius:5px;white-space:nowrap}
-.res{font-weight:600;white-space:nowrap}
-.lvl{font:600 11px Inter,sans-serif;color:var(--award);border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;letter-spacing:.03em}
-.aw .sub{display:block;font-size:13px;margin:0}
-.yr{font:13px Inter,sans-serif;color:var(--muted);text-align:right;white-space:nowrap}
-.aw-head{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:30px 0 4px}
+.ind{border-left:2px solid var(--line);padding-left:20px}
+.irow{margin-bottom:22px}
+.ih{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ih b{font-size:1.05rem}.ih span{font-family:Inter,sans-serif;font-size:13px;color:var(--muted)}
+.irow p{margin:4px 0;font-size:15px}
+.stack{font-family:Inter,sans-serif;font-size:12.5px;color:var(--muted)}
+.mini{list-style:none;padding:0;margin:0;font-size:15px;columns:2;column-gap:32px}
+.mini li{padding:2px 0;break-inside:avoid}
+.mini span{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);margin-left:4px}
+@media(max-width:720px){.mini{columns:1}}
+/* awards list */
+ul.aw{list-style:none;padding:0;margin:0;font-size:15px}
+.aw li{display:grid;grid-template-columns:110px 1fr 160px 60px;align-items:baseline;gap:0 14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.aw li:last-child{border-bottom:0}
+.aw b{font-weight:600;white-space:nowrap}
+.aw small{font:13px Inter,sans-serif;color:var(--muted)}
+.aw .tg{grid-column:3;display:grid;grid-template-columns:72px 80px;gap:8px;align-items:baseline}
+.aw .nat,.aw .pct{border-radius:5px;padding:2px 8px;text-align:center;white-space:nowrap}
+.aw .nat{grid-column:1;font:600 12px/20px Inter,sans-serif;color:var(--award)}
+.aw .pct{grid-column:2;font:600 13px/20px Inter,sans-serif;color:var(--accent)}
+.aw time{grid-column:4;font:13px Inter,sans-serif;color:var(--muted);text-align:right;white-space:nowrap}
+.aw-head{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:28px 0 2px}
+h2+.aw-head{margin-top:0}
 footer{text-align:center;font-family:Inter,sans-serif;font-size:13px;color:var(--muted);padding:30px;border-top:1px solid var(--line)}
-@media(max-width:720px){.hero,.pub,.interests,.proj,.gallery{grid-template-columns:1fr}.hero img{max-width:200px}.pub .badge{width:fit-content}.aw .hide{display:none}}
+@media(max-width:720px){.hero,.pub,.interests,.proj,.gallery{grid-template-columns:1fr}.hero img{max-width:200px}.pub .badge{width:fit-content}.aw li{grid-template-columns:100px 1fr auto;gap:0 10px}.aw .tg{grid-column:2/-1;grid-row:2;display:flex;margin-top:4px}.aw time{grid-column:3;grid-row:1}}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.gal figcaption{margin-top:6px;text-align:center}
+@media(max-width:720px){.gal{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <nav><div class="in">
   <a class="brand" href="#">Masuddar Rahaman</a>
-  <a href="#news">News</a><a href="#research">Research</a><a href="#experience">Experience</a>
-  <a href="#awards">Awards</a><a href="#projects">Projects</a><a href="assets/Masuddar_Rahaman_Resume.pdf">CV</a>
+  <a href="#news">News</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#industry">Industry</a>
+  <a href="#awards">Awards</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="assets/Masuddar_Rahaman_Resume.pdf">CV</a>
   <button id="theme" aria-label="Toggle dark mode">◐</button>
 </div></nav>
 
@@ -118,10 +136,11 @@ footer{text-align:center;font-family:Inter,sans-serif;font-size:13px;color:var(-
 <p style="color:var(--muted);font-size:14px;margin-top:-6px">* Work in progress, not yet published.</p>
 
 <div class="pub">
-  <div class="badge">Mobile Security</div>
+  <img class="thumb" src="assets/r-hdavm.jpg" alt="HDAVM team at the CIIS Hackathon finale, NIT Bhopal">
   <div>
+    <div class="badge">Mobile Security</div>
     <h3>HDAVM: Stopping Fake Banking Apps Before Install*</h3>
-    <div class="authors"><b>Masuddar Rahaman</b> (co-author), Amol Kumar, Rohini Kumari, Prasanta Kumar Roy, Pankaj Kumar, Krittibas Parai</div>
+    <div class="authors"><b>M. Rahaman</b> (co-author), A. Kumar, R. Kumari, P. K. Roy, P. Kumar, K. Parai</div>
     <p>Most protection works only after a fake app is installed. HDAVM checks a banking app <i>before</i> install and blocks it if fake. Resists repackaged apps, replay attacks and fake servers.</p>
     <div class="nums"><span><b>7.84 ms</b> per check on OnePlus 10R</span><span><b>0.71 ms</b> server work</span><span><b>332 B</b> sent per check</span><span><b>0</b> malware databases</span></div>
     <div class="award">National Finalist, CIIS Hackathon, NIT Bhopal · Shown to SBI &amp; MP Police Cyber Cell · Patent planned</div>
@@ -129,10 +148,11 @@ footer{text-align:center;font-family:Inter,sans-serif;font-size:13px;color:var(-
 </div>
 
 <div class="pub">
-  <div class="badge">Certificate Security</div>
+  <img class="thumb" src="assets/fig-truecred.svg" alt="Certificate marked verified">
   <div>
+    <div class="badge">Certificate Security</div>
     <h3>TrueCred: Fake Academic Certificate Detection*</h3>
-    <div class="authors"><b>Masuddar Rahaman</b> (first author), Amol Kumar, Rohini Kumari, Prasanta Kumar Roy, Krittibas Parai, Pankaj Kumar</div>
+    <div class="authors"><b>M. Rahaman</b> (first author), A. Kumar, R. Kumari, P. K. Roy, K. Parai, P. Kumar</div>
     <p>Checks new and old scanned certificates without blockchain. It is faster, cheaper, and works on old mark sheets.</p>
     <div class="nums"><span><b>~22 ms</b> per check</span><span><b>97%</b> less compute than blockchain</span><span><b>10/10</b> security properties</span><span><b>99%</b> OCR on 200 old sheets</span></div>
     <div class="award">1st Rank, Smart India Hackathon (Campus) · Patent planned</div>
@@ -140,10 +160,23 @@ footer{text-align:center;font-family:Inter,sans-serif;font-size:13px;color:var(-
 </div>
 
 <div class="pub">
-  <div class="badge alt">NLP</div>
+  <img class="thumb" src="assets/fig-pdpe.svg" alt="Heart-rate signal with one reading flagged">
   <div>
+    <div class="badge">Medical IoT</div>
+    <h3>PDPE: Physiological Data Plausibility Engine for Medical IoT*</h3>
+    <div class="authors">A. Kumar, <b>M. Rahaman</b></div>
+    <p>Catches fake or biologically impossible readings from medical IoT sensors in real time. Rule layers flag implausible readings at the edge.</p>
+    <div class="nums"><span><b>~30–40%</b> better anomaly detection</span><span><b>~25%</b> fewer false alerts</span><span><b>&lt;200 ms</b> latency at the edge</span></div>
+    <div class="award">Winner, Medical IoT Ideathon · Ongoing, June 2025–present</div>
+  </div>
+</div>
+
+<div class="pub">
+  <img class="thumb" src="assets/fig-nlp.svg" alt="Hinglish sentence with each word tagged Hindi or English">
+  <div>
+    <div class="badge">NLP</div>
     <h3>Multilingual Language Detection using Hybrid ML, DL &amp; Transformers*</h3>
-    <div class="authors"><b>Masuddar Rahaman</b></div>
+    <div class="authors"><b>M. Rahaman</b></div>
     <p>Language identification for India's code-mixed text (like Hinglish) and low-resource languages, using a hybrid of classical ML, deep learning and BERT.</p>
     <div class="nums"><span>Classical ML</span><span>Deep learning</span><span>BERT</span><span>Hybrid ensemble</span></div>
     <div class="award" style="color:var(--muted)">In progress · Self-driven</div>
@@ -163,40 +196,55 @@ footer{text-align:center;font-family:Inter,sans-serif;font-size:13px;color:var(-
   <p>Open-source ML library for data health, leakage checks and model debugging. <code>pip install kaizenstat</code></p></div>
 <div class="item"><div><span class="t">Data Science Intern</span> · <span class="o">Technophilia Solutions, IIT Kharagpur</span></div><div class="w">Sep 2024</div></div>
 
-<h2 id="awards">Honors &amp; Awards</h2>
-<table class="aw">
-    <thead><tr><th>Top %</th><th>Result</th><th>Event</th><th class="hide" style="text-align:right">Year</th></tr></thead>
-    <tbody>
-      <tr><td><span class="pct">Top 0.7%</span></td><td class="res">Rank 10 <span class="lvl">National</span></td><td>CIIS National Hackathon, NIT Bhopal<span class="sub">of 1,400+ teams · SBI and MP Police</span></td><td class="yr hide">2025</td></tr>
-      <tr><td><span class="pct">Top 1.3%</span></td><td class="res">Rank 65</td><td>Elite Coders Open Source Program<span class="sub">of 5,000+ contributors</span></td><td class="yr hide">2026</td></tr>
-      <tr><td><span class="pct">Top 2.5%</span></td><td class="res">Rank 144</td><td>Let's Code DSA Challenge<span class="sub">of 5,725 participants</span></td><td class="yr hide">2025</td></tr>
-      <tr><td><span class="pct">Top 3.1%</span></td><td class="res">Top 80 <span class="lvl">National</span></td><td>Hack Heist 2.0, MIET Delhi NCR<span class="sub">of 2,600+ participants</span></td><td class="yr hide">2026</td></tr>
-      <tr><td><span class="pct">Top 5%</span></td><td class="res">884 commits</td><td>GitHub developers, 2026<span class="sub">by <a href="https://git-wrapped.com/">git-wrapped.com</a> · mostly TypeScript and Python</span></td><td class="yr hide">2026</td></tr>
-    </tbody>
-  </table>
-
-  <div class="aw-head">Wins &amp; placements</div>
-  <table class="aw">
-    <tbody>
-      <tr><td class="res">1st Rank</td><td>Smart India Hackathon (Campus)<span class="sub">won twice</span></td><td class="yr">2025, 2026</td></tr>
-      <tr><td class="res">1st Runner-Up</td><td>Design-O-Thon, Inspiria Knowledge Campus</td><td class="yr">2026</td></tr>
-      <tr><td class="res">Winner</td><td>Medical IoT Ideathon</td><td class="yr">2025</td></tr>
-      <tr><td class="res">7th <span class="lvl">National</span></td><td>Hackoona Matata, IIIT Kottayam</td><td class="yr">2025</td></tr>
-      <tr><td class="res">Top 10 <span class="lvl">National</span></td><td>ITAC-Pravah Hackathon, NIT Agartala</td><td class="yr">2025</td></tr>
-    </tbody>
-  </table>
-<div class="gallery">
-  <figure><img src="assets/nit-bhopal-finale.jpg" alt="Grand finale at NIT Bhopal"><figcaption>CIIS Grand Finale, NIT Bhopal</figcaption></figure>
-  <figure><img src="assets/sih-team.jpg" alt="Smart India Hackathon team" style="object-position:50% 40%"><figcaption>Smart India Hackathon team</figcaption></figure>
+<h2 id="industry">Industry Projects</h2>
+<p style="color:var(--muted);font-size:14px;margin-top:-6px">Built during my Software Engineer internship at Algoritmo Lab (Jul 2026–Present).</p>
+<div class="ind">
+  <div class="irow"><div class="ih"><b>NUMISORA</b><span>FinTech SaaS, Singapore · Core Engineer</span></div>
+    <p>Turns a client's trial balance into Singapore financial statements and ACRA XBRL filings, with 2 human review checkpoints. I built the statement engine, multi-tenant database, Stripe billing and 2FA admin, and made sign-in ~3× faster.</p>
+    <div class="stack">Next.js · TypeScript · Supabase · Claude API · RAG · Stripe</div></div>
+  <div class="irow"><div class="ih"><b>ProcDesk</b><span>Procurement SaaS, RAAH Group · Full-Stack &amp; Automation</span></div>
+    <p>Reads supplier quote requests from shared Outlook mailboxes, splits them into line items, matches suppliers and drafts the emails. A person checks and sends. 1,000+ RFQs tracked across 5 country offices.</p>
+    <div class="stack">Make.com · Outlook · Next.js · Supabase</div></div>
+  <div class="irow"><div class="ih"><b><a href="https://play.google.com/store/apps/details?id=com.algoritmolab.curiobite">Curio Bite</a></b><span>AI EdTech app · iOS Release &amp; QA</span></div>
+    <p>Audited 122 source files and found 7 App Store blockers. Built the store version gate and the native iOS build. Live on Google Play.</p>
+    <div class="stack">React Native (Expo) · TypeScript · Redux Toolkit · NestJS</div></div>
 </div>
+
+<h2 id="awards">Honors &amp; Awards</h2>
+<div class="aw-head">Hackathons</div>
+<ul class="aw">
+  <li><b>Rank 10</b><div>CIIS National Hackathon, NIT Bhopal <small>· 1,400+ teams · with SBI &amp; MP Police</small></div><span class="tg"><span class="nat">National</span><span class="pct">Top 0.7%</span></span><time>2025</time></li>
+  <li><b>Top 80</b><div>Hack Heist 2.0, MIET Delhi NCR <small>· 2,600+ participants</small></div><span class="tg"><span class="nat">National</span><span class="pct">Top 3.1%</span></span><time>2026</time></li>
+  <li><b>7th</b><div>Hackoona Matata, IIIT Kottayam</div><span class="tg"><span class="nat">National</span></span><time>2025</time></li>
+  <li><b>Top 10</b><div>ITAC-Pravah Hackathon, NIT Agartala</div><span class="tg"><span class="nat">National</span></span><time>2025</time></li>
+  <li><b>1st Rank</b><div>Smart India Hackathon, campus round <small>· won twice</small></div><time>2025–26</time></li>
+  <li><b>2nd Place</b><div>Design-O-Thon, Inspiria Knowledge Campus</div><time>2026</time></li>
+  <li><b>Winner</b><div>Medical IoT Ideathon</div><time>2025</time></li>
+</ul>
+
+<div class="aw-head">Coding &amp; Open Source</div>
+<ul class="aw">
+  <li><b>Rank 65</b><div>Elite Coders Open Source Program <small>· 5,000+ contributors</small></div><span class="tg"><span class="pct">Top 1.3%</span></span><time>2026</time></li>
+  <li><b>Rank 144</b><div>Let's Code DSA Challenge <small>· 5,725 participants</small></div><span class="tg"><span class="pct">Top 2.5%</span></span><time>2025</time></li>
+  <li><b>884 commits</b><div>GitHub developers <small>· per <a href="https://git-wrapped.com/">git-wrapped.com</a></small></div><span class="tg"><span class="pct">Top 5%</span></span><time>2026</time></li>
+</ul>
+<div class="aw-head">Press &amp; Media</div>
+<ul class="plain" style="margin-top:6px">
+  <li><a href="https://www.sittechno.org/userfiles/file/clubs/ces/SYNAPSE_VOLUME_1_2026.pdf#page=15">SYNAPSE magazine</a> (Vol. I, 2026): Team HashByte featured as National Finalists, CIIS CyberShield Hackathon, for detecting fake banking APKs.</li>
+  <li>Techno India Group magazine (2025): named for reaching the finals of the NIT Bhopal hackathon.</li>
+</ul>
 
 <h2 id="projects">Selected Projects</h2>
-<div class="proj">
-  <div class="card"><h4><a href="https://github.com/Masuddar/Spam-Mail-Detection">Email/SMS Spam Detector</a></h4>TF-IDF + Multinomial NB pipeline, 98% accuracy, live on Streamlit.<div class="tags">NLP · scikit-learn · Streamlit</div></div>
-  <div class="card"><h4><a href="https://github.com/Masuddar/Iemhacks-3.0-2025">Fake News Detector</a></h4>LSTM model vs. logistic regression baseline on 20K+ articles.<div class="tags">NLP · LSTM · TensorFlow</div></div>
-  <div class="card"><h4><a href="https://github.com/Masuddar/Crop-Health-and-Advisory-System-for-Indian-Farmers-main">Crop Health Prediction</a></h4>CNN on PlantVillage to diagnose crop disease from leaf images.<div class="tags">CNN · Keras · OpenCV</div></div>
-  <div class="card"><h4><a href="https://github.com/Masuddar/Movie_recommendation-_system">Movie Recommender</a></h4>Content-based recommender on TMDB with cosine similarity.<div class="tags">scikit-learn · Pandas</div></div>
-</div>
+<ul class="mini">
+  <li>Email Forensics Platform <span>phishing detection</span></li>
+  <li><a href="https://github.com/Btechi/recoveryx">RecoverX</a> <span>AI debt recovery</span></li>
+  <li>OfflyPDF <span>offline PDF app</span></li>
+  <li>ZeroTrace <span>E2EE chat demo</span></li>
+  <li>MAKAUT Academic Hub <span>student notes app</span></li>
+  <li><a href="https://github.com/Masuddar/Spam-Mail-Detection">Spam Detector</a> <span>98% accuracy</span></li>
+  <li><a href="https://github.com/Masuddar/Iemhacks-3.0-2025">Fake News Detector</a> <span>LSTM, 20K articles</span></li>
+  <li><a href="https://github.com/Masuddar/Crop-Health-and-Advisory-System-for-Indian-Farmers-main">Crop Health Prediction</a> <span>CNN on leaf photos</span></li>
+</ul>
 
 <h2>Service &amp; Community</h2>
 <ul class="plain">
@@ -204,6 +252,17 @@ footer{text-align:center;font-family:Inter,sans-serif;font-size:13px;color:var(-
   <li>Outreach Executive, E-Cell IIT Madras · Campus Ambassador, eDC IIT Delhi (2025–)</li>
   <li>Tech Contributor, GirlScript Summer of Code 2025 · Open Source Connect</li>
 </ul>
+<h2 id="gallery">Gallery</h2>
+<div class="gal">
+  <figure><img src="assets/g-designothon.jpg" alt="Design-O-Thon 1st Runner-Up cheque" loading="lazy" style="object-position:50% 55%"><figcaption>Design-O-Thon, 1st Runner-Up</figcaption></figure>
+  <figure><img src="assets/g-speaking.jpg" alt="Speaking at Siliguri Institute of Technology" loading="lazy" style="object-position:50% 30%"><figcaption>Speaking at SIT</figcaption></figure>
+  <figure><img src="assets/g-aws.jpg" alt="AWS community event in Kolkata" loading="lazy" style="object-position:50% 70%"><figcaption>AWS Build Connect, Kolkata</figcaption></figure>
+  <figure><img src="assets/g-hackheist.jpg" alt="Hack Heist 2.0 at MIET" loading="lazy" style="object-position:50% 35%"><figcaption>Hack Heist 2.0, MIET</figcaption></figure>
+  <figure><img src="assets/g-ideathon.jpg" alt="Team receiving the SIT Ideathon 4.0 award" loading="lazy" style="object-position:45% 50%"><figcaption>SIT Ideathon 4.0 award</figcaption></figure>
+  <figure><img src="assets/g-cyber-team.jpg" alt="Team on stage at the National CyberShield Hackathon 2025" loading="lazy" style="object-position:60% 50%"><figcaption>CyberShield Hackathon, NIT Bhopal</figcaption></figure>
+  <figure><img src="assets/g-sih-team.jpg" alt="Smart India Hackathon team" loading="lazy" style="object-position:82% 35%"><figcaption>Smart India Hackathon, 1st Rank</figcaption></figure>
+  <figure><img src="assets/g-presenting.jpg" alt="Presenting our idea to judges" loading="lazy" style="object-position:50% 40%"><figcaption>Presenting to judges</figcaption></figure>
+</div>
 </main>
 
 <footer>© 2026 Masuddar Rahaman · Last updated Dec 2026</footer>
