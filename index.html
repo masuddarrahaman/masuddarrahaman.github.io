@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuddar Rahaman</title>
+<meta name="description" content="Masuddar Rahaman, ML and NLP researcher, B.Tech IT at Siliguri Institute of Technology. Co-founder of APJ-RAISE.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#5b6470;--line:#e6e8eb;--accent:#b31b1b;--tag:#f3f4f6;--award:#9a6700}
+[data-theme=dark]{--bg:#121417;--fg:#e6e6e6;--muted:#9aa3ad;--line:#2a2e33;--accent:#ff7b72;--tag:#1d2126;--award:#e3b341}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Source Serif 4",Georgia,serif;transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);font-family:Inter,sans-serif;font-size:14px}
+nav .in{max-width:1000px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav .brand{font-weight:600;color:var(--fg);margin-right:auto}
+nav a{color:var(--muted)}nav a:hover{color:var(--accent);text-decoration:none}
+#theme{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:1000px;margin:auto;padding:40px 24px 80px}
+.hero{display:grid;grid-template-columns:180px 1fr;gap:40px;align-items:start}
+.meta{font-family:Inter,sans-serif;font-size:14px;color:var(--muted)}
+.hero img{width:180px;height:180px;object-fit:cover;object-position:50% 30%;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--line);filter:saturate(.85)}
+.side{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);margin-top:14px}
+.side div{margin:4px 0}
+h1{font-size:2.1rem;margin:0 0 4px;font-weight:600}
+.sub{font-family:Inter,sans-serif;color:var(--muted);margin:0 0 18px;font-size:15px}
+h2{font-size:1.35rem;font-weight:600;margin:54px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-family:Inter,sans-serif;font-size:14px;margin-top:16px}
+.links a{border:1px solid var(--line);padding:4px 10px;border-radius:6px;color:var(--fg)}
+.links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.interests{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;font-size:15px}
+.interests ul{margin:4px 0;padding-left:18px}
+.lbl{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.news{border-collapse:collapse;width:100%}
+.news td{padding:7px 0;vertical-align:top;border-bottom:1px dashed var(--line)}
+.news td:first-child{width:110px;font-family:Inter,sans-serif;font-size:13px;color:var(--muted);font-weight:500;padding-top:9px}
+.pub{display:grid;grid-template-columns:170px 1fr;gap:22px;margin-bottom:30px}
+.badge{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--accent);background:var(--tag);padding:4px 8px;border-radius:4px;text-align:center;height:fit-content}
+.pub h3{margin:0 0 4px;font-size:1.05rem;font-weight:600}
+.authors{font-size:14px;color:var(--muted);margin:0 0 4px}
+.authors b{color:var(--fg);font-weight:500}
+.pub p{margin:6px 0;font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.nums span{font-family:Inter,sans-serif;font-size:12.5px;background:var(--tag);padding:3px 9px;border-radius:4px}
+.nums b{color:var(--accent);font-weight:600}
+.award{color:var(--award);font-family:Inter,sans-serif;font-size:13px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 20px;margin-bottom:20px}
+.item .t{font-weight:600}.item .w{color:var(--muted);font-family:Inter,sans-serif;font-size:13px;white-space:nowrap}
+.item .o{font-style:italic;color:var(--muted)}
+.item p{grid-column:1/-1;margin:2px 0;font-size:15px}
+ul.plain{padding-left:18px}ul.plain li{margin:6px 0}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px}
+.card h4{margin:0 0 4px;font-size:1rem}
+.card .tags{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);margin-top:6px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.gallery figure{margin:0}.gallery img{width:100%;height:220px;object-fit:cover;border-radius:8px}
+figcaption{font-size:13px;color:var(--muted);font-family:Inter,sans-serif;margin-top:4px}
+/* awards tables */
+table.aw{width:100%;border-collapse:collapse;font-size:15px}
+.aw th{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+.aw td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.aw tr:last-child td{border-bottom:0}
+.pct{font:600 13px Inter,sans-serif;color:var(--accent);background:var(--tag);padding:3px 8px;border-radius:5px;white-space:nowrap}
+.res{font-weight:600;white-space:nowrap}
+.lvl{font:600 11px Inter,sans-serif;color:var(--award);border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;letter-spacing:.03em}
+.aw .sub{display:block;font-size:13px;margin:0}
+.yr{font:13px Inter,sans-serif;color:var(--muted);text-align:right;white-space:nowrap}
+.aw-head{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:30px 0 4px}
+footer{text-align:center;font-family:Inter,sans-serif;font-size:13px;color:var(--muted);padding:30px;border-top:1px solid var(--line)}
+@media(max-width:720px){.hero,.pub,.interests,.proj,.gallery{grid-template-columns:1fr}.hero img{max-width:200px}.pub .badge{width:fit-content}.aw .hide{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="#">Masuddar Rahaman</a>
+  <a href="#news">News</a><a href="#research">Research</a><a href="#experience">Experience</a>
+  <a href="#awards">Awards</a><a href="#projects">Projects</a><a href="assets/Masuddar_Rahaman_Resume.pdf">CV</a>
+  <button id="theme" aria-label="Toggle dark mode">◐</button>
+</div></nav>
+
+<main>
+<section class="hero">
+  <img src="assets/headshot.jpg" alt="Photo of Masuddar Rahaman">
+  <div>
+    <h1>Masuddar Rahaman</h1>
+    <p class="sub">B.Tech IT, Siliguri Institute of Technology</p>
+    <p>I am a final-year student. My current research is on fraud: <a href="#research">HDAVM</a> blocks fake banking apps before they are installed, and <a href="#research">TrueCred</a> checks if a degree certificate is real. Both started as hackathon projects. I am also working on language detection for Hinglish and other mixed Indian text.</p>
+    <p>I run <a href="https://apjraise.org">APJ-RAISE</a> with Kriti Sharma, a free group where students learn to do research. I wrote <a href="https://kaizenstat.com">KaizenStat</a>, a Python library for checking data before training a model. Right now I intern at Algoritmo Lab and IIT Ropar.</p>
+    <div class="links">
+      <a href="mailto:masuddarrahaman31@gmail.com">Email</a>
+      <a href="assets/Masuddar_Rahaman_Resume.pdf">CV</a>
+      <a href="https://github.com/Masuddar">GitHub</a>
+      <a href="https://www.linkedin.com/in/masuddar-rahaman/">LinkedIn</a>
+      <a href="https://masuddar.in/">Blog</a>
+    </div>
+  </div>
+</section>
+
+<h2 id="news">News</h2>
+<table class="news">
+  <tr><td>Nov 2026</td><td><b>843 registrations</b> for Research Quest 1, the first APJ-RAISE event (64.4K+ impressions).</td></tr>
+  <tr><td>Oct 2026</td><td>Joined <b>Prof. Sudarshan Iyengar's</b> lab at <b>IIT Ropar</b> as an open-source software intern.</td></tr>
+  <tr><td>Oct 2026</td><td>Selected as Def-Space AI Intern at <b>Bharat Space Education Research Centre</b>.</td></tr>
+  <tr><td>Jul 2026</td><td>Started as Software Engineer Intern at <b>Algoritmo Lab</b> (NUMISORA, ProcDesk, Curio Bite).</td></tr>
+  <tr><td>2026</td><td>Co-founded <a href="https://apjraise.org">APJ-RAISE</a> with Kriti Sharma, a free student research community.</td></tr>
+  <tr><td>2026</td><td>Won <b>Smart India Hackathon</b> campus round for the second year in a row.</td></tr>
+  <tr><td>2026</td><td>Team featured in <a href="https://www.sittechno.org/userfiles/file/clubs/ces/SYNAPSE_VOLUME_1_2026.pdf#page=15">SYNAPSE magazine</a> for fake banking APK detection.</td></tr>
+  <tr><td>2025</td><td><b>National Finalist</b> (Top 10 of 1,400+ teams), CIIS Hackathon at <b>NIT Bhopal</b>, with SBI &amp; MP Police.</td></tr>
+  <tr><td>2025</td><td>Released <b>KaizenStat</b> on PyPI: 25 releases, 760 tests, 92% coverage.</td></tr>
+</table>
+
+<h2 id="research">Research</h2>
+<p style="color:var(--muted);font-size:14px;margin-top:-6px">* Work in progress, not yet published.</p>
+
+<div class="pub">
+  <div class="badge">Mobile Security</div>
+  <div>
+    <h3>HDAVM: Stopping Fake Banking Apps Before Install*</h3>
+    <div class="authors"><b>Masuddar Rahaman</b> (co-author), Amol Kumar, Rohini Kumari, Prasanta Kumar Roy, Pankaj Kumar, Krittibas Parai</div>
+    <p>Most protection works only after a fake app is installed. HDAVM checks a banking app <i>before</i> install and blocks it if fake. Resists repackaged apps, replay attacks and fake servers.</p>
+    <div class="nums"><span><b>7.84 ms</b> per check on OnePlus 10R</span><span><b>0.71 ms</b> server work</span><span><b>332 B</b> sent per check</span><span><b>0</b> malware databases</span></div>
+    <div class="award">National Finalist, CIIS Hackathon, NIT Bhopal · Shown to SBI &amp; MP Police Cyber Cell · Patent planned</div>
+  </div>
+</div>
+
+<div class="pub">
+  <div class="badge">Certificate Security</div>
+  <div>
+    <h3>TrueCred: Fake Academic Certificate Detection*</h3>
+    <div class="authors"><b>Masuddar Rahaman</b> (first author), Amol Kumar, Rohini Kumari, Prasanta Kumar Roy, Krittibas Parai, Pankaj Kumar</div>
+    <p>Checks new and old scanned certificates without blockchain. It is faster, cheaper, and works on old mark sheets.</p>
+    <div class="nums"><span><b>~22 ms</b> per check</span><span><b>97%</b> less compute than blockchain</span><span><b>10/10</b> security properties</span><span><b>99%</b> OCR on 200 old sheets</span></div>
+    <div class="award">1st Rank, Smart India Hackathon (Campus) · Patent planned</div>
+  </div>
+</div>
+
+<div class="pub">
+  <div class="badge alt">NLP</div>
+  <div>
+    <h3>Multilingual Language Detection using Hybrid ML, DL &amp; Transformers*</h3>
+    <div class="authors"><b>Masuddar Rahaman</b></div>
+    <p>Language identification for India's code-mixed text (like Hinglish) and low-resource languages, using a hybrid of classical ML, deep learning and BERT.</p>
+    <div class="nums"><span>Classical ML</span><span>Deep learning</span><span>BERT</span><span>Hybrid ensemble</span></div>
+    <div class="award" style="color:var(--muted)">In progress · Self-driven</div>
+  </div>
+</div>
+
+<h2 id="experience">Experience</h2>
+<div class="item"><div><span class="t">Software Engineer Intern</span> · <span class="o">Algoritmo Lab, Pune (Remote)</span></div><div class="w">Jul 2026–Present</div>
+  <p>NUMISORA (FinTech SaaS, Singapore): statement &amp; ACRA XBRL engine, Stripe billing, ~3× faster sign-in. ProcDesk: Make.com automation tracking 1,000+ RFQs across 5 offices. Curio Bite: iOS release &amp; QA, now live on Google Play.</p></div>
+<div class="item"><div><span class="t">Open-Source Software Intern</span> · <span class="o">IIT Ropar (Prof. Sudarshan Iyengar)</span></div><div class="w">Oct 2026–Present</div>
+  <p>Selected through competitive evaluation; working on live open-source repos for India-centric problems.</p></div>
+<div class="item"><div><span class="t">Def-Space AI Intern</span> · <span class="o">Bharat Space Education Research Centre</span></div><div class="w">Oct 2026–Present</div>
+  <p>AI projects aligned with the Defence-Space Mission 2047.</p></div>
+<div class="item"><div><span class="t">Co-founder</span> · <span class="o"><a href="https://apjraise.org">APJ-RAISE</a></span></div><div class="w">2026–Present</div>
+  <p>Free student research community: 600+ institutions, 20+ countries, 26 Indian states and UTs, 9 free course tracks with 162 short videos.</p></div>
+<div class="item"><div><span class="t">Founder &amp; Developer</span> · <span class="o"><a href="https://kaizenstat.com">KaizenStat</a></span></div><div class="w">2025–Present</div>
+  <p>Open-source ML library for data health, leakage checks and model debugging. <code>pip install kaizenstat</code></p></div>
+<div class="item"><div><span class="t">Data Science Intern</span> · <span class="o">Technophilia Solutions, IIT Kharagpur</span></div><div class="w">Sep 2024</div></div>
+
+<h2 id="awards">Honors &amp; Awards</h2>
+<table class="aw">
+    <thead><tr><th>Top %</th><th>Result</th><th>Event</th><th class="hide" style="text-align:right">Year</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pct">Top 0.7%</span></td><td class="res">Rank 10 <span class="lvl">National</span></td><td>CIIS National Hackathon, NIT Bhopal<span class="sub">of 1,400+ teams · SBI and MP Police</span></td><td class="yr hide">2025</td></tr>
+      <tr><td><span class="pct">Top 1.3%</span></td><td class="res">Rank 65</td><td>Elite Coders Open Source Program<span class="sub">of 5,000+ contributors</span></td><td class="yr hide">2026</td></tr>
+      <tr><td><span class="pct">Top 2.5%</span></td><td class="res">Rank 144</td><td>Let's Code DSA Challenge<span class="sub">of 5,725 participants</span></td><td class="yr hide">2025</td></tr>
+      <tr><td><span class="pct">Top 3.1%</span></td><td class="res">Top 80 <span class="lvl">National</span></td><td>Hack Heist 2.0, MIET Delhi NCR<span class="sub">of 2,600+ participants</span></td><td class="yr hide">2026</td></tr>
+      <tr><td><span class="pct">Top 5%</span></td><td class="res">884 commits</td><td>GitHub developers, 2026<span class="sub">by <a href="https://git-wrapped.com/">git-wrapped.com</a> · mostly TypeScript and Python</span></td><td class="yr hide">2026</td></tr>
+    </tbody>
+  </table>
+
+  <div class="aw-head">Wins &amp; placements</div>
+  <table class="aw">
+    <tbody>
+      <tr><td class="res">1st Rank</td><td>Smart India Hackathon (Campus)<span class="sub">won twice</span></td><td class="yr">2025, 2026</td></tr>
+      <tr><td class="res">1st Runner-Up</td><td>Design-O-Thon, Inspiria Knowledge Campus</td><td class="yr">2026</td></tr>
+      <tr><td class="res">Winner</td><td>Medical IoT Ideathon</td><td class="yr">2025</td></tr>
+      <tr><td class="res">7th <span class="lvl">National</span></td><td>Hackoona Matata, IIIT Kottayam</td><td class="yr">2025</td></tr>
+      <tr><td class="res">Top 10 <span class="lvl">National</span></td><td>ITAC-Pravah Hackathon, NIT Agartala</td><td class="yr">2025</td></tr>
+    </tbody>
+  </table>
+<div class="gallery">
+  <figure><img src="assets/nit-bhopal-finale.jpg" alt="Grand finale at NIT Bhopal"><figcaption>CIIS Grand Finale, NIT Bhopal</figcaption></figure>
+  <figure><img src="assets/sih-team.jpg" alt="Smart India Hackathon team" style="object-position:50% 40%"><figcaption>Smart India Hackathon team</figcaption></figure>
+</div>
+
+<h2 id="projects">Selected Projects</h2>
+<div class="proj">
+  <div class="card"><h4><a href="https://github.com/Masuddar/Spam-Mail-Detection">Email/SMS Spam Detector</a></h4>TF-IDF + Multinomial NB pipeline, 98% accuracy, live on Streamlit.<div class="tags">NLP · scikit-learn · Streamlit</div></div>
+  <div class="card"><h4><a href="https://github.com/Masuddar/Iemhacks-3.0-2025">Fake News Detector</a></h4>LSTM model vs. logistic regression baseline on 20K+ articles.<div class="tags">NLP · LSTM · TensorFlow</div></div>
+  <div class="card"><h4><a href="https://github.com/Masuddar/Crop-Health-and-Advisory-System-for-Indian-Farmers-main">Crop Health Prediction</a></h4>CNN on PlantVillage to diagnose crop disease from leaf images.<div class="tags">CNN · Keras · OpenCV</div></div>
+  <div class="card"><h4><a href="https://github.com/Masuddar/Movie_recommendation-_system">Movie Recommender</a></h4>Content-based recommender on TMDB with cosine similarity.<div class="tags">scikit-learn · Pandas</div></div>
+</div>
+
+<h2>Service &amp; Community</h2>
+<ul class="plain">
+  <li>Member, AWS Student Builder Group at IIT Madras · Google Developer Program (2026)</li>
+  <li>Outreach Executive, E-Cell IIT Madras · Campus Ambassador, eDC IIT Delhi (2025–)</li>
+  <li>Tech Contributor, GirlScript Summer of Code 2025 · Open Source Connect</li>
+</ul>
+</main>
+
+<footer>© 2026 Masuddar Rahaman · Last updated Dec 2026</footer>
+
+<script>
+const r=document.documentElement,k='theme';
+if(localStorage.getItem(k)==='dark')r.dataset.theme='dark';
+document.getElementById('theme').onclick=()=>{const d=r.dataset.theme==='dark';r.dataset.theme=d?'':'dark';localStorage.setItem(k,d?'light':'dark')};
+</script>
+</body>
+</html>
